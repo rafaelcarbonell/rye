@@ -1,0 +1,530 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Boda RyE</title>
+<meta name="claude:search" content="Web de boda de Rafael y Elena (RyE) con la fecha, el 27 de febrero de 2027 en Sevilla, una cuenta atrás, el plan del fin de semana, los autobuses y cómo llegar a la hacienda. Diseño con azulejos andaluces en verde, naranja y lila sobre un fondo verde palo, con fotos de la hacienda.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Caveat:wght@700&family=Figtree:wght@400;500;600&display=swap">
+<style>
+/* Layout: una sola página con cabecera fija y menú por anclas (Inicio, Guarda la fecha, Itinerario, Logística, Asistencia). Hero con arco de herradura y RyE a mano; calendario y cuenta atrás; itinerario numerado; frisos de azulejos arriba y abajo. */
+:root {
+  --bg: #dce6d3;
+  --surface: #fbfdf8;
+  --fg: #1d2a22;
+  --muted: #46564d;
+  --line: #bfcdb5;
+  --green: #08703a;
+  --orange: #f08a24;
+  --lilac: #ab8fe0;
+  --lilac-deep: #6a4aa8;
+  --flower: #ffffff;
+  --on-orange: #2b1a05;
+  --on-green: #ffffff;
+  --font-display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --font-hand: "Caveat", "Segoe Script", "Bradley Hand", cursive;
+  --font-body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1612;
+    --surface: #17211b;
+    --fg: #f0f5f1;
+    --muted: #a7b6ac;
+    --line: #2b3a31;
+    --green: #3fbf76;
+    --orange: #ffa24d;
+    --lilac: #c6b2f0;
+    --lilac-deep: #c6b2f0;
+    --flower: #f0f5f1;
+    --on-orange: #2b1a05;
+    --on-green: #06210f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1612;
+  --surface: #17211b;
+  --fg: #f0f5f1;
+  --muted: #a7b6ac;
+  --line: #2b3a31;
+  --green: #3fbf76;
+  --orange: #ffa24d;
+  --lilac: #c6b2f0;
+  --lilac-deep: #c6b2f0;
+  --flower: #f0f5f1;
+  --on-orange: #2b1a05;
+  --on-green: #06210f;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  position: relative;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.6;
+  padding: 0;
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  z-index: 30; background: var(--bg);
+}
+a { color: var(--green); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; border-radius: 4px; }
+.in {
+  max-width: 680px; margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+.s-g { fill: var(--green); }
+.s-o { fill: var(--orange); }
+.s-l { fill: var(--lilac); }
+.s-bg { fill: var(--surface); }
+
+.glow {
+  position: absolute; left: 0; top: 0; width: 100%; height: 900px; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(60% 45% at 10% 10%, color-mix(in srgb, var(--lilac) 30%, transparent), transparent 70%),
+    radial-gradient(55% 40% at 92% 16%, color-mix(in srgb, var(--orange) 22%, transparent), transparent 70%),
+    radial-gradient(50% 35% at 50% 62%, color-mix(in srgb, var(--green) 12%, transparent), transparent 70%);
+}
+
+/* Cabecera fija */
+.site {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+  background: var(--bg); border-bottom: 1px solid var(--line);
+}
+.site .in { max-width: 860px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px 16px; padding-block: 8px; }
+.brand { flex: none; display: block; line-height: 0; text-decoration: none; }
+.brand img { display: block; width: auto; height: 80px; }
+.date-top { flex: none; white-space: nowrap; font-family: var(--font-display); font-weight: 800; letter-spacing: 0.12em; font-size: 15.5px; color: var(--fg); font-variant-numeric: tabular-nums; }
+.nav { flex: 1; min-width: 0; display: flex; gap: 18px; overflow-x: auto; scrollbar-width: none; }
+.nav::-webkit-scrollbar { display: none; }
+.nav a { flex: none; color: var(--muted); text-decoration: none; font-size: 14.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 0; border-bottom: 2px solid transparent; }
+.nav .short { display: none; }
+.nav a:first-child { margin-left: auto; }
+.nav a:last-child { margin-right: auto; }
+@media (max-width: 620px) {
+  .site .in { gap: 8px; }
+  .brand img { height: 62px; }
+  .date-top { font-size: 10.4px; letter-spacing: 0.03em; }
+  .nav { gap: 7px; }
+  .nav a { font-size: 10.6px; letter-spacing: 0.02em; }
+}
+@media (max-width: 820px) {
+  .nav a.home { display: none; }
+  .nav .full { display: none; }
+  .nav .short { display: inline; }
+}
+@media (max-width: 380px) {
+  .brand img { height: 48px; }
+  .nav { gap: 5px; }
+  .nav a { font-size: 9.8px; letter-spacing: 0.02em; }
+  .date-top { font-size: 9.5px; }
+}
+.nav a:hover { color: var(--green); border-bottom-color: var(--orange); }
+
+/* Friso de azulejos */
+.tiles { display: block; height: 44px; overflow: hidden; }
+.tiles.top { border-bottom: 3px solid var(--orange); }
+.tiles.bottom { border-top: 3px solid var(--orange); margin-top: 48px; }
+.tiles svg { display: block; width: 100%; height: 44px; }
+
+/* Hero */
+.hero { position: relative; text-align: center; padding-block: 12px 44px; display: grid; gap: 10px; justify-items: center; scroll-margin-top: 110px; }
+.hero > * { position: relative; z-index: 1; }
+.eyebrow { font-family: var(--font-display); font-size: clamp(22px, 6vw, 28px); letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg); font-weight: 800; margin: 0; }
+.branch { position: absolute !important; top: 8px; width: clamp(56px, 17vw, 110px); height: auto; z-index: 0 !important; pointer-events: none; }
+.branch.l { left: -4px; }
+.branch.r { right: -4px; transform: scaleX(-1); }
+.branch .stem { fill: none; stroke: var(--green); stroke-width: 2.5; stroke-linecap: round; }
+.branch .leaf { fill: var(--green); opacity: 0.85; }
+.petal { fill: var(--flower); stroke: var(--lilac); stroke-width: 1.1; }
+
+.crest { position: relative; width: min(320px, 90%); container-type: inline-size; }
+.arch { display: block; width: 100%; height: auto; }
+.arch .a1 { fill: none; stroke: var(--lilac); stroke-width: 3; }
+.arch .a2 { fill: none; stroke: var(--orange); stroke-width: 2; stroke-dasharray: 2 7; stroke-linecap: round; }
+.arch .base { fill: var(--green); }
+.crest .inside { position: absolute; left: 24%; right: 24%; top: 30%; bottom: 8%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.logo { font-family: var(--font-hand); font-weight: 700; font-size: clamp(60px, 20vw, 100px); font-size: 34cqw; line-height: 0.9; margin: 0; white-space: nowrap; }
+.logo .r { color: var(--orange); } .logo .y { color: var(--green); } .logo .e { color: var(--lilac); }
+.smile { width: 64%; height: auto; display: block; margin-top: 2%; }
+.names { font-family: var(--font-display); font-size: clamp(30px, 8vw, 42px); font-weight: 800; line-height: 1.1; margin: 12px 0 0; }
+.meta { display: flex; flex-wrap: wrap; gap: 4px 14px; justify-content: center; font-family: var(--font-display); font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; font-size: 15px; color: var(--muted); margin: 0; }
+.meta b { color: var(--fg); font-weight: 800; }
+
+.btn {
+  font: inherit; font-weight: 600; cursor: pointer; text-decoration: none;
+  padding: 11px 22px; border-radius: 999px; border: 2px solid var(--green);
+  background: var(--green); color: var(--on-green); display: inline-block;
+}
+.btn.ghost { background: transparent; color: var(--green); }
+.btn:hover { filter: brightness(1.08); }
+.hero .btn { margin-top: 12px; background: var(--orange); border-color: var(--orange); color: var(--on-orange); font-weight: 800; letter-spacing: 0.04em; }
+
+/* Foto frontal bajo «Nos casamos» */
+.intro { text-align: center; padding-block: 0; display: grid; gap: 16px; justify-items: center; scroll-margin-top: 110px; }
+.intro .eyebrow { margin: 0; }
+.intro .bleed { width: 100%; max-width: none; max-height: 620px; border: 0; border-radius: 0; box-shadow: none; }
+.photo { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 20px; border: 3px solid var(--surface); box-shadow: 0 10px 28px rgba(20, 30, 24, 0.18); background: var(--line); }
+
+/* Mapa y foto aérea juntos */
+.duo { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; align-items: start; }
+.duo .map { max-width: none; }
+.duo .aerial { margin: 0; display: grid; gap: 8px; min-width: 0; }
+.duo .aerial .photo { border-radius: 14px; border: 2px solid var(--line); box-shadow: none; aspect-ratio: 4 / 5; object-position: 45% 50%; }
+@media (min-width: 560px) { .duo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+/* Bandera en el calendario */
+.flag { display: block; width: 32px; height: auto; margin: 4px auto 0; border-radius: 2px; box-shadow: 0 0 0 1px var(--line); }
+
+/* Divisor */
+.star { display: inline-block; width: 18px; height: 18px; clip-path: polygon(91.7% 50%, 79.5% 62.2%, 79.5% 79.5%, 62.2% 79.5%, 50% 91.7%, 37.8% 79.5%, 20.5% 79.5%, 20.5% 62.2%, 8.3% 50%, 20.5% 37.8%, 20.5% 20.5%, 37.8% 20.5%, 50% 8.3%, 62.2% 20.5%, 79.5% 20.5%, 79.5% 37.8%); }
+.divider { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.divider .star:nth-child(1) { background: var(--green); }
+.divider .star:nth-child(2) { background: var(--orange); width: 24px; height: 24px; }
+.divider .star:nth-child(3) { background: var(--lilac); }
+
+/* Secciones */
+.sec { padding-block: 44px; display: grid; gap: 16px; scroll-margin-top: 110px; }
+.kicker { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600; color: var(--lilac-deep); margin: 0; }
+.sec h2 { font-family: var(--font-display); font-size: clamp(30px, 8vw, 42px); line-height: 1.1; margin: 0; text-wrap: balance; font-weight: 800; }
+.sec .lead { margin: 0; color: var(--muted); max-width: 56ch; }
+.muted { color: var(--muted); }
+
+/* Calendario */
+.cal { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px 14px 16px; display: grid; gap: 14px; }
+.cal .month { font-family: var(--font-display); font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; font-size: 14px; text-align: center; }
+.days { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.d { text-align: center; padding: 10px 0 12px; border-radius: 12px; border: 1px solid var(--line); display: grid; gap: 0; min-width: 0; }
+.d small { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.d b { font-family: var(--font-display); font-size: clamp(22px, 7vw, 32px); line-height: 1.15; font-variant-numeric: tabular-nums; }
+.d.big { background: var(--green); border-color: var(--green); color: var(--on-green); }
+.d.big small { color: var(--on-green); opacity: 0.9; }
+.d .tag { font-family: var(--font-hand); font-size: 17px; line-height: 1; margin-top: 2px; white-space: nowrap; }
+.d.pre b { color: var(--lilac-deep); }
+
+.count { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.cbox { background: var(--orange); color: var(--on-orange); border-radius: 12px; text-align: center; padding: 10px 4px 8px; }
+.cbox strong { display: block; font-family: var(--font-display); font-weight: 800; font-size: clamp(28px, 9vw, 40px); line-height: 1; font-variant-numeric: tabular-nums; }
+.cbox span { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; }
+.link { font-weight: 600; }
+
+/* Mensaje */
+.quote { text-align: center; padding-block: 48px; display: grid; gap: 14px; justify-items: center; }
+.quote blockquote { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: clamp(22px, 5.6vw, 30px); line-height: 1.35; max-width: 28ch; text-wrap: balance; }
+.quote blockquote span { color: var(--orange); font-weight: 800; }
+.quote .sign { font-family: var(--font-hand); font-size: 32px; color: var(--green); margin: 0; }
+.flowers { display: block; }
+.says { display: grid; gap: 14px; width: 100%; margin-top: 6px; text-align: left; }
+@media (min-width: 560px) { .says { grid-template-columns: 1fr 1fr; } }
+.say { margin: 0; background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--orange); border-radius: 14px; padding: 18px 18px 16px; display: grid; gap: 10px; min-width: 0; align-content: start; }
+.say.e { border-top-color: var(--lilac); }
+.say .txt { margin: 0; font-size: 17px; line-height: 1.5; }
+.say .txt::before { content: "“"; }
+.say .txt::after { content: "”"; }
+.say figcaption { font-family: var(--font-hand); font-size: 30px; line-height: 1; color: var(--green); }
+.say.e figcaption { color: var(--lilac-deep); }
+
+/* Itinerario */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; counter-reset: step; }
+.step { position: relative; display: grid; grid-template-columns: 52px 1fr; gap: 6px 14px; padding-bottom: 28px; }
+.step:last-child { padding-bottom: 0; }
+.step::before { content: ""; position: absolute; left: 25px; top: 52px; bottom: 0; width: 2px; background: repeating-linear-gradient(to bottom, var(--lilac) 0 4px, transparent 4px 9px); }
+.step:last-child::before { display: none; }
+.ico { width: 52px; height: 52px; border-radius: 50%; background: var(--surface); border: 2px solid var(--green); display: grid; place-items: center; color: var(--green); }
+.ico svg { width: 28px; height: 28px; }
+.step .tx { min-width: 0; display: grid; gap: 2px; align-content: start; }
+.step .when { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: var(--lilac-deep); }
+.step h3 { margin: 0; font-family: var(--font-display); font-size: 22px; line-height: 1.2; font-weight: 800; }
+.step h3 .n { color: var(--orange); margin-right: 6px; font-variant-numeric: tabular-nums; }
+.step p { margin: 0; color: var(--muted); }
+.chip { justify-self: start; margin-top: 6px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; padding: 3px 10px; border-radius: 999px; border: 1.5px solid var(--lilac-deep); color: var(--lilac-deep); }
+
+/* Logística */
+.cards { display: grid; gap: 14px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; display: grid; gap: 10px; min-width: 0; }
+.card h3 { margin: 0; font-family: var(--font-display); font-size: 22px; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+.card h3 svg { width: 28px; height: 28px; color: var(--green); flex: none; }
+.card p { margin: 0; color: var(--muted); }
+.card .chip { margin-top: 0; }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.toast { color: var(--green); font-size: 15px; font-weight: 600; min-height: 1.4em; overflow-wrap: anywhere; }
+
+.map { display: grid; gap: 8px; max-width: 340px; }
+.map a.frame { display: block; border: 2px solid var(--line); border-radius: 14px; overflow: hidden; line-height: 0; }
+.map a.frame:hover { border-color: var(--green); }
+.map svg { width: 100%; height: auto; display: block; }
+.map .gm { width: 100%; height: auto; display: block; aspect-ratio: 4 / 5; object-fit: cover; object-position: center bottom; }
+.map .m-bg { fill: var(--bg); }
+.map .m-block { fill: var(--green); opacity: 0.2; }
+.map .m-tree { fill: var(--green); opacity: 0.45; }
+.map .m-road { fill: none; stroke: var(--lilac); stroke-opacity: 0.5; stroke-linecap: round; }
+.map .m-river { fill: none; stroke: var(--lilac); stroke-opacity: 0.3; stroke-width: 20; stroke-linecap: round; }
+.map .m-pin { fill: var(--orange); }
+.map .m-pin-dot { fill: var(--surface); }
+.map .cap { margin: 0; font-size: 15px; line-height: 1.4; color: var(--fg); }
+.map .cap b { display: block; font-family: var(--font-display); font-size: 17px; }
+
+/* Cierre */
+.goal { text-align: center; padding-block: 40px 0; display: grid; gap: 14px; justify-items: center; font-family: var(--font-display); font-size: clamp(26px, 7vw, 36px); font-weight: 800; line-height: 1.2; text-wrap: balance; }
+.goal p { margin: 0; }
+.goal span { color: var(--orange); }
+.foot { text-align: center; color: var(--muted); font-size: 14px; margin: 20px 0 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .smile path { stroke-dasharray: 300; stroke-dashoffset: 300; animation: draw 1.1s 0.2s ease-out forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+}
+@media (min-width: 560px) {
+  .cards { grid-template-columns: 1fr 1fr; }
+  .cards .wide { grid-column: 1 / -1; }
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="azahar" viewBox="-14 -14 28 28" overflow="visible">
+      <ellipse class="petal" cx="0" cy="-7" rx="5" ry="7.5"/>
+      <ellipse class="petal" cx="0" cy="-7" rx="5" ry="7.5" transform="rotate(72)"/>
+      <ellipse class="petal" cx="0" cy="-7" rx="5" ry="7.5" transform="rotate(144)"/>
+      <ellipse class="petal" cx="0" cy="-7" rx="5" ry="7.5" transform="rotate(216)"/>
+      <ellipse class="petal" cx="0" cy="-7" rx="5" ry="7.5" transform="rotate(288)"/>
+      <circle class="s-o" r="3.2"/>
+    </symbol>
+    <pattern id="azulejo" width="44" height="44" viewBox="0 0 48 48" patternUnits="userSpaceOnUse" x="0" y="0">
+      <rect class="s-bg" width="48" height="48"/>
+      <polygon class="s-l" points="0,0 8,0 0,8"/>
+      <polygon class="s-l" points="48,0 40,0 48,8"/>
+      <polygon class="s-l" points="0,48 8,48 0,40"/>
+      <polygon class="s-l" points="48,48 40,48 48,40"/>
+      <polygon class="s-g" points="44,24 38.14,29.86 38.14,38.14 29.86,38.14 24,44 18.14,38.14 9.86,38.14 9.86,29.86 4,24 9.86,18.14 9.86,9.86 18.14,9.86 24,4 29.86,9.86 38.14,9.86 38.14,18.14"/>
+      <polygon class="s-o" points="34,24 31.07,26.93 31.07,31.07 26.93,31.07 24,34 21.07,31.07 16.93,31.07 16.93,26.93 14,24 16.93,21.07 16.93,16.93 21.07,16.93 24,14 26.93,16.93 31.07,16.93 31.07,21.07"/>
+      <circle class="s-bg" cx="24" cy="24" r="3.4"/>
+    </pattern>
+    <!-- Iconos -->
+    <symbol id="i-glass" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h8l-1 8a3 3 0 0 1-6 0z"/><path d="M10 17v8M7 26h6"/><path d="M18 6h8l-1 8a3 3 0 0 1-6 0z"/><path d="M22 17v8M19 26h6"/></g></symbol>
+    <symbol id="i-bus" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="24" height="19" rx="3"/><path d="M4 15h24M4 11h24"/><circle cx="10" cy="24" r="2.5" fill="var(--surface)"/><circle cx="22" cy="24" r="2.5" fill="var(--surface)"/><path d="M8 28v-2M24 28v-2"/></g></symbol>
+    <symbol id="i-hacienda" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 28h24"/><path d="M6 28V14l10-7 10 7v14"/><path d="M12 28v-7a4 4 0 0 1 8 0v7"/><path d="M16 3v4"/></g></symbol>
+    <symbol id="i-star" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="29,16 24.7,20.7 24.7,27.2 18.2,27.2 16,29 13.8,27.2 7.3,27.2 7.3,20.7 3,16 7.3,11.3 7.3,4.8 13.8,4.8 16,3 18.2,4.8 24.7,4.8 24.7,11.3"/><circle cx="16" cy="16" r="3"/></g></symbol>
+    <symbol id="i-car" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20l2.5-8a3 3 0 0 1 3-2h11a3 3 0 0 1 3 2L27 20"/><rect x="3" y="20" width="26" height="6" rx="2"/><circle cx="9" cy="26" r="2" fill="var(--surface)"/><circle cx="23" cy="26" r="2" fill="var(--surface)"/></g></symbol>
+    <symbol id="i-pin" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 29s9-8 9-15a9 9 0 0 0-18 0c0 7 9 15 9 15z"/><circle cx="16" cy="14" r="3"/></g></symbol>
+  </defs>
+</svg>
+
+<div class="glow" aria-hidden="true"></div>
+
+<header class="site">
+  <div class="in">
+    <a class="brand" href="#inicio" aria-label="RyE, inicio"><img src="logo.png" width="420" height="420" alt=""></a>
+    <nav class="nav" aria-label="Secciones">
+      <a class="home" href="#inicio">Inicio</a>
+      <a href="#fecha">Fecha</a>
+      <a href="#itinerario"><span class="full">Itinerario</span><span class="short">Plan</span></a>
+      <a href="#logistica"><span class="full">Cómo llegar</span><span class="short">Llegar</span></a>
+      <a href="#asistencia">Asistencia</a>
+    </nav>
+    <span class="date-top">27 - FEB - 27</span>
+  </div>
+</header>
+
+<div class="tiles top" aria-hidden="true">
+  <svg xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><rect width="100%" height="44" fill="url(#azulejo)"/></svg>
+</div>
+
+<main>
+  <section class="intro" id="inicio">
+    <img class="photo bleed" src="frontal.jpg" width="1400" height="933" alt="Fachada de la Hacienda Torre Doña María entre palmeras">
+    <div class="in"><p class="eyebrow">¡Nos casamos!</p></div>
+  </section>
+
+  <div class="in">
+    <section class="hero">
+      <p class="names">Rafael &amp; Elena</p>
+      <p class="meta"><b>27 - FEB - 27</b><span>Sevilla</span></p>
+      <a class="btn" href="#fecha">Guarda la fecha →</a>
+    </section>
+  </div>
+
+  <div class="in"><div class="divider" aria-hidden="true"><i class="star"></i><i class="star"></i><i class="star"></i></div></div>
+
+  <div class="in">
+    <section class="sec" id="fecha">
+      <p class="kicker">Febrero de 2027</p>
+      <h2>Guarda la fecha</h2>
+      <p class="lead">Nos casamos el sábado 27 de febrero de 2027 y la ceremonia será a las 12:00. Tenéis desde el viernes para empezar la fiesta.</p>
+      <div class="cal">
+        <div class="month">Febrero · Marzo 2027</div>
+        <div class="days">
+          <div class="d"><small>Jue</small><b>25</b></div>
+          <div class="d pre"><small>Vie</small><b>26</b><span class="tag">pre-boda</span></div>
+          <div class="d big"><small>Sáb</small><b>27</b><span class="tag">¡el día!</span></div>
+          <div class="d"><small>Dom</small><b>28</b>
+            <svg class="flag" viewBox="0 0 30 18" role="img" aria-label="Bandera de Andalucía">
+              <rect width="30" height="18" fill="#ffffff"/>
+              <rect width="30" height="6" fill="#1c8a3d"/>
+              <rect y="12" width="30" height="6" fill="#1c8a3d"/>
+            </svg>
+          </div>
+          <div class="d"><small>Lun</small><b>1</b></div>
+        </div>
+        <div class="count" aria-live="off" aria-label="Cuenta atrás">
+          <div class="cbox"><strong id="cd-d">–</strong><span>Días</span></div>
+          <div class="cbox"><strong id="cd-h">–</strong><span>Horas</span></div>
+          <div class="cbox"><strong id="cd-m">–</strong><span>Minutos</span></div>
+        </div>
+      </div>
+      <a class="link" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Boda+de+Rafael+y+Elena+(RyE)&dates=20270227/20270228&location=Hacienda+Torre+Do%C3%B1a+Mar%C3%ADa%2C+Sevilla" target="_blank" rel="noopener">Guarda la fecha en tu calendario →</a>
+    </section>
+  </div>
+
+  <div class="in"><div class="divider" aria-hidden="true"><i class="star"></i><i class="star"></i><i class="star"></i></div></div>
+
+  <div class="in">
+    <div class="quote">
+      <svg class="flowers" width="92" height="28" viewBox="0 0 92 28" aria-hidden="true">
+        <use href="#azahar" x="0" y="2" width="24" height="24"/>
+        <use href="#azahar" x="30" y="0" width="28" height="28"/>
+        <use href="#azahar" x="64" y="2" width="24" height="24"/>
+      </svg>
+      <blockquote>Nuestro objetivo número uno es que lo paséis <span>superbién</span>.</blockquote>
+      <p class="muted" style="margin:0;max-width:44ch">Esta página irá creciendo según cerremos los detalles, para que tengáis todo a mano en un mismo sitio.</p>
+      <div class="says">
+        <figure class="say r">
+          <p class="txt">No hay mayor felicidad que compartir con ustedes nuestro amor, porque sois una parte fundamental de lo que somos a día de hoy. Os queremos.</p>
+          <figcaption>Rafael</figcaption>
+        </figure>
+        <figure class="say e">
+          <p class="txt">Elena Elena Elena Elena Elena Elena Elena Elena Elena Elena Elena Elena Elena Elena Elena Elena Elena Elena Elena Elena Elena Elena Elena Elena Elena</p>
+          <figcaption>Elena</figcaption>
+        </figure>
+      </div>
+      <p class="sign">Rafael &amp; Elena</p>
+    </div>
+  </div>
+
+  <div class="in"><div class="divider" aria-hidden="true"><i class="star"></i><i class="star"></i><i class="star"></i></div></div>
+
+  <div class="in">
+    <section class="sec" id="itinerario">
+      <p class="kicker">Itinerario</p>
+      <h2>El plan del fin de semana</h2>
+      <p class="lead">Esta es la planificación. Lo que aún no está cerrado lo marcamos como por confirmar y lo actualizaremos aquí.</p>
+      <ol class="steps">
+        <li class="step">
+          <div class="ico"><svg aria-hidden="true"><use href="#i-glass"/></svg></div>
+          <div class="tx"><span class="when">Viernes 26</span><h3><span class="n">1</span>Pre-boda</h3><p>El viernes anterior para ir entrando en ambiente haremos una pequeña preboda tomando algo por la zona de la calle Tharsis/Santa Justa. Un par de cervecitas y a descansar para el gran día.</p><span class="chip">Lugar y hora por confirmar</span></div>
+        </li>
+        <li class="step">
+          <div class="ico"><svg aria-hidden="true"><use href="#i-bus"/></svg></div>
+          <div class="tx"><span class="when">Sábado 27</span><h3><span class="n">2</span>Bus de ida</h3><p>Autobús hacia la Hacienda para llegar sin preocuparse del coche. Los puntos de recogida serán en torno a la calle Tharsis y Santa Justa.</p><span class="chip">Hora y paradas por confirmar</span></div>
+        </li>
+        <li class="step">
+          <div class="ico"><svg aria-hidden="true"><use href="#i-hacienda"/></svg></div>
+          <div class="tx"><span class="when">Sábado 27</span><h3><span class="n">3</span>Ceremonia civil</h3><p>En la Hacienda Torre Doña María, a las 12:00.</p></div>
+        </li>
+        <li class="step">
+          <div class="ico"><svg aria-hidden="true"><use href="#i-star"/></svg></div>
+          <div class="tx"><span class="when">Sábado 27</span><h3><span class="n">4</span>Celebración</h3><p>Comer, beber el rollo de siempre...</p></div>
+        </li>
+        <li class="step">
+          <div class="ico"><svg aria-hidden="true"><use href="#i-bus"/></svg></div>
+          <div class="tx"><span class="when">Sábado 27</span><h3><span class="n">5</span>Bus de vuelta</h3><p>Autobús de regreso, uno más temprano (sobre las 21:00) y otro al terminar la noche (en torno a las 00:00).</p><span class="chip">Horas y paradas por confirmar</span></div>
+        </li>
+      </ol>
+    </section>
+  </div>
+
+  <div class="in"><div class="divider" aria-hidden="true"><i class="star"></i><i class="star"></i><i class="star"></i></div></div>
+
+  <div class="in">
+    <section class="sec" id="logistica">
+      <h2>Cómo llegar</h2>
+      <div class="cards">
+        <div class="card">
+          <h3><svg aria-hidden="true"><use href="#i-bus"/></svg>Autobús</h3>
+          <p>Habrá autobuses de ida y de vuelta entre Sevilla y la Hacienda.</p>
+          <span class="chip">Horas y puntos por confirmar</span>
+        </div>
+        <div class="card">
+          <h3><svg aria-hidden="true"><use href="#i-car"/></svg>Coche o taxi</h3>
+          <p>Si preferís ir por vuestra cuenta, usad la ubicación de la hacienda en Google Maps.</p>
+        </div>
+        <div class="card wide">
+          <h3><svg aria-hidden="true"><use href="#i-pin"/></svg>La Hacienda</h3>
+          <div class="duo">
+          <div class="map">
+            <a class="frame" href="https://maps.app.goo.gl/tH6E1au3XbcCnS2r8" target="_blank" rel="noopener" aria-label="Abrir la ubicación de la Hacienda Torre Doña María en Google Maps"><img class="gm" src="googlemaps.jpg" width="365" height="550" alt="Ficha de Google Maps de la Hacienda Torre Doña María, con su foto y valoración"></a>
+            <p class="cap"><b>Hacienda Torre Doña María</b>Buscad Hacienda Torre Doña María en Google Maps para encontrar la hacienda lo más rápido posible</p>
+          </div>
+          <figure class="aerial">
+            <img class="photo" src="aerea.jpg" width="1400" height="933" alt="Vista aérea de la Hacienda Torre Doña María, con su patio central y sus palmeras">
+          </figure>
+          </div>
+          <div class="actions">
+            <a class="btn" href="https://maps.app.goo.gl/tH6E1au3XbcCnS2r8" target="_blank" rel="noopener">Ver ubicación</a>
+            <button class="btn ghost" id="copy" type="button">Copiar enlace del mapa</button>
+          </div>
+          <div class="toast" id="toast" role="status"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="in"><div class="divider" aria-hidden="true"><i class="star"></i><i class="star"></i><i class="star"></i></div></div>
+
+  <div class="in">
+    <section class="sec" id="asistencia">
+      <p class="kicker">Asistencia</p>
+      <h2>¿Vendréis?</h2>
+      <p class="lead">Más adelante pondremos aquí un formulario para confirmar la asistencia, confirmar el bus e indicar las necesidades alimenticias de cada comensal. Si ya sabéis que no podréis venir, avisadnos cuanto antes.</p>
+      <div class="goal">
+        <svg class="flowers" width="92" height="28" viewBox="0 0 92 28" aria-hidden="true">
+          <use href="#azahar" x="0" y="2" width="24" height="24"/>
+          <use href="#azahar" x="30" y="0" width="28" height="28"/>
+          <use href="#azahar" x="64" y="2" width="24" height="24"/>
+        </svg>
+        <p>Os esperamos para <span>sonreír</span> juntos.</p>
+      </div>
+      <p class="foot">Rafael y Elena · RyE · 27 - FEB - 27</p>
+    </section>
+  </div>
+</main>
+
+<div class="tiles bottom" aria-hidden="true">
+  <svg xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><rect width="100%" height="44" fill="url(#azulejo)"/></svg>
+</div>
+
+<script>
+(function () {
+  var target = new Date(2027, 1, 27, 0, 0, 0).getTime();
+  var D = document.getElementById("cd-d"), H = document.getElementById("cd-h"), M = document.getElementById("cd-m");
+  function tick() {
+    var ms = Math.max(0, target - Date.now());
+    var mins = Math.floor(ms / 60000);
+    D.textContent = Math.floor(mins / 1440);
+    H.textContent = Math.floor((mins % 1440) / 60);
+    M.textContent = mins % 60;
+  }
+  tick();
+  setInterval(tick, 20000);
+
+  var btn = document.getElementById("copy");
+  var toast = document.getElementById("toast");
+  btn.addEventListener("click", function () {
+    var text = "https://maps.app.goo.gl/tH6E1au3XbcCnS2r8";
+    var done = function () { toast.textContent = "Enlace copiado."; };
+    try {
+      navigator.clipboard.writeText(text).then(done, function () { toast.textContent = text; });
+    } catch (e) { toast.textContent = text; }
+  });
+})();
+</script>
+
+</body></html>
