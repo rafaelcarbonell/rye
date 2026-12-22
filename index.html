@@ -272,6 +272,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--orange); outlin
 .map .cap { margin: 0; font-size: 15px; line-height: 1.4; color: var(--fg); }
 .map .cap b { display: block; font-family: var(--font-display); font-size: 17px; }
 
+.map .gm-embed { display: block; width: 100%; aspect-ratio: 4 / 5; border: 0; border-radius: 12px; }
+
 /* Cierre */
 .goal { text-align: center; padding-block: 40px 0; display: grid; gap: 14px; justify-items: center; font-family: var(--font-display); font-size: clamp(26px, 7vw, 36px); font-weight: 800; line-height: 1.2; text-wrap: balance; }
 .goal p { margin: 0; }
@@ -460,7 +462,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--orange); outlin
           <h3><svg aria-hidden="true"><use href="#i-pin"/></svg>La Hacienda</h3>
           <div class="duo">
           <div class="map">
-            <a class="frame" href="https://maps.app.goo.gl/tH6E1au3XbcCnS2r8" target="_blank" rel="noopener" aria-label="Abrir la ubicación de la Hacienda Torre Doña María en Google Maps"><img class="gm" src="googlemaps.jpg" width="365" height="550" alt="Ficha de Google Maps de la Hacienda Torre Doña María, con su foto y valoración"></a>
+            <iframe class="gm-embed" title="Mapa de la Hacienda Torre Doña María" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2475.3413313836613!2d-5.941238799999999!3d37.301616599999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd1271cb05cee15f%3A0x679352390746d3e!2sHacienda%20Torre%20Do%C3%B1a%20Mar%C3%ADa!5e1!3m2!1ses!2ses!4v1797968001628!5m2!1ses!2ses"></iframe>            
             <p class="cap"><b>Hacienda Torre Doña María</b>Buscad Hacienda Torre Doña María en Google Maps para encontrar la hacienda lo más rápido posible</p>
           </div>
           <figure class="aerial">
