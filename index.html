@@ -603,25 +603,27 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--orange); outlin
       navigator.clipboard.writeText(text).then(done, function () { toast.textContent = text; });
     } catch (e) { toast.textContent = text; }
   });
-})();
 
-var ibanBtn = document.getElementById("copy-iban");
-var ibanToast = document.getElementById("toast-iban");
-ibanBtn.addEventListener("click", function () {
-  var iban = document.getElementById("iban").textContent;
-  var ok = function () { ibanToast.textContent = "IBAN copiado."; };
-  var fallback = function () {
-    var r = document.createRange();
-    r.selectNodeContents(document.getElementById("iban"));
-    var s = window.getSelection();
-    s.removeAllRanges();
-    s.addRange(r);
-    ibanToast.textContent = "Selecciona y copia el IBAN.";
-  };
-  try {
-    navigator.clipboard.writeText(iban).then(ok, fallback);
-  } catch (e) { fallback(); }
-});
+  
+  var ibanBtn = document.getElementById("copy-iban");
+  var ibanToast = document.getElementById("toast-iban");
+  ibanBtn.addEventListener("click", function () {
+    var iban = document.getElementById("iban").textContent;
+    var ok = function () { ibanToast.textContent = "IBAN copiado."; };
+    var fallback = function () {
+      var r = document.createRange();
+      r.selectNodeContents(document.getElementById("iban"));
+      var s = window.getSelection();
+      s.removeAllRanges();
+      s.addRange(r);
+      ibanToast.textContent = "Selecciona y copia el IBAN.";
+    };
+    try {
+      navigator.clipboard.writeText(iban).then(ok, fallback);
+    } catch (e) { fallback(); }
+  });
+
+})();
 
 </script>
 
