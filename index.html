@@ -604,7 +604,12 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--orange); outlin
     } catch (e) { toast.textContent = text; }
   });
 
-  
+
+})();
+
+</script>
+<script>
+(function () {
   var ibanBtn = document.getElementById("copy-iban");
   var ibanToast = document.getElementById("toast-iban");
   ibanBtn.addEventListener("click", function () {
@@ -621,8 +626,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--orange); outlin
     try {
       navigator.clipboard.writeText(iban).then(ok, fallback);
     } catch (e) { fallback(); }
-  });
-
+});
 })();
 
 </script>
